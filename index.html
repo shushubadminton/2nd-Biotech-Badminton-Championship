@@ -470,6 +470,22 @@
       flex: 1;
     }
 
+    /* 報名資訊備註小字樣式（清爽深藍底線提示） */
+    .info-notes {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background-color: var(--primary-soft);
+      border-left: 3px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--navy); /* 深藍色小字；若想改橘色字，可改成 var(--primary) */
+    }
+
+    .info-notes div + div {
+      margin-top: 4px;
+    }
+
     /* 待公布區塊 */
     .tbd-box {
       background: var(--primary-soft);
@@ -748,7 +764,7 @@
     <section>
       <h2 class="section-title">報名資訊</h2>
       <p class="section-subtitle">本屆賽事名額有限，誠摯邀請各單位羽球好手把握時間組隊參賽！</p>
-      <div class="info-box">
+<div class="info-box">
         <div class="info-row">
           <div class="info-label">活動名稱</div>
           <div class="info-value">第二屆生技公司聯合羽球友誼賽（簡稱生羽盃）</div>
@@ -759,7 +775,7 @@
         </div>
         <div class="info-row">
           <div class="info-label">參賽資格</div>
-          <div class="info-value">生技公司、藥廠、保健營養相關企業及國家研究單位（如國衛院、衛福部、中研院等）之正職員工，須於比賽當日仍具正職員工身分。</div>
+          <div class="info-value">生技公司、藥廠、保健營養相關企業及國家研究單位之正職員工，須於比賽當日仍具正職員工身分。</div>
         </div>
         <div class="info-row">
           <div class="info-label">報名費用</div>
@@ -768,6 +784,16 @@
         <div class="info-row">
           <div class="info-label">報名期限</div>
           <div class="info-value">即日起至 2027 年 1 月 5 日止</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">隊伍人數</div>
+          <div class="info-value">
+            <strong>每隊 5－8 人</strong>（含可另報候補 2 位）
+            <div class="info-notes">
+              <div>* 備註 1：每隊最低 5 人，可有 1 人兼點（惟需符合出賽生理性別限制）</div>
+              <div>* 備註 2：可聯隊或由主辦協調聯隊，惟參賽者需可代表公司出賽（賽程及回顧中會出現參賽者公司名稱）</div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="center-action">
