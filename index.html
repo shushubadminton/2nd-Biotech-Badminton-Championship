@@ -90,50 +90,39 @@
 
 /* 主視覺 Hero */
     .hero {
-      background: linear-gradient(rgba(28, 50, 75, 0.55), rgba(28, 50, 75, 0.45)), url('hero-banner.jpg') no-repeat center center;
+      background: url('hero-banner.jpg') no-repeat center center;
       background-size: cover;
       color: #FFFFFF;
       text-align: center;
-      padding: 110px 20px 95px; /* 加高上下間距，讓畫面更舒展 */
+      min-height: 480px;      /* 確保大圖高度完整展現 */
+      padding: 340px 20px 40px; /* 將按鈕推到圖片下方空白處 */
       position: relative;
     }
 
-    /* 如果想讓主標題「第二屆生羽盃」有更立體的文字陰影 */
-    .hero h1 {
-      font-size: 2.9rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-      line-height: 1.25;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6), 0 4px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    .hero .en-title {
+    .hero .btn-primary {
+      display: inline-block;
+      background-color: #F17829;
+      color: #FFFFFF;
+      padding: 14px 38px;
+      border-radius: 999px;
       font-size: 1.15rem;
       font-weight: 700;
-      letter-spacing: 1.8px;
-      opacity: 0.95;
-      margin-bottom: 24px;
-      text-transform: uppercase;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(241, 120, 41, 0.5);
+      border: 2px solid #FFFFFF;
+      transition: transform 0.2s, background-color 0.2s;
     }
 
-    .hero p {
-      font-size: 1.15rem;
-      max-width: 640px;
-      margin: 0 auto 36px;
-      opacity: 0.98;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-      font-weight: 500;
-    }
-
-    /* 手機版微調：確保小螢幕上背景圖依然好看 */
+    /* 手機版微調 */
     @media (max-width: 640px) {
       .hero {
-        padding: 75px 16px 65px;
-        background-position: 35% center; /* 手機版微調背景對齊羽球 */
+        min-height: 280px;
+        padding: 210px 16px 30px;
+        background-position: center center;
       }
-      .hero h1 {
-        font-size: 2.1rem;
+      .hero .btn-primary {
+        font-size: 0.95rem;
+        padding: 10px 26px;
       }
     }
 
