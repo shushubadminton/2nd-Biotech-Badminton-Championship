@@ -78,22 +78,42 @@
     }
     }
 
-    .nav-links {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
+/* 點擊選單平滑捲動，並預留上方導覽列高度以免遮住標題 */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
     }
 
-    .nav-links a {
+    /* 導覽列選單容器：拉開每個項目的距離 */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px; /* 項目之間的距離（想更寬可以改成 14px 或 16px） */
+    }
+
+    /* 單一選單連結樣式 */
+    nav a {
       text-decoration: none;
       color: var(--navy);
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      transition: color 0.2s;
+      padding: 8px 14px;        /* 增加內距，讓底色塊像截圖一樣圓潤寬敞 */
+      border-radius: 10px;      /* 圓角膠囊感 */
+      transition: all 0.25s ease;
+      white-space: nowrap;      /* 防止文字在縮小視窗時斷成兩行 */
     }
 
-    .nav-links a:hover {
+    /* 滑鼠移上去的淡淡底色 */
+    nav a:hover {
+      background-color: var(--primary-soft);
       color: var(--primary);
+    }
+
+    /* 目前所在區塊的亮起樣式（連動效果） */
+    nav a.active {
+      background-color: var(--primary-soft); /* 淡橘底色（對應截圖的淡底色塊） */
+      color: var(--primary);                 /* 橘色字 */
+      font-weight: 700;
     }
 
     /* 主視覺 Hero（改用 <img> 完整顯示，不裁切文字與羽球） */
@@ -937,7 +957,39 @@
         dot.classList.toggle('active', i === activeIndex);
       });
     });
-  </script>
+// ===== 導覽列捲動連動 (Scrollspy) =====
+    const navLinks = document.querySelectorAll('header nav a');
+    const sections = document.querySelectorAll('section[id], footer[id]');
+
+    function updateActiveNav() {
+      // 計算目前捲動位置（加上 120px 提前量，讓標題快到上方時就變色）
+      const scrollPos = window.scrollY + 120;
+      let currentId = '';
+
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        if (scrollPos >= top && scrollPos < top + height) {
+          currentId = section.getAttribute('id');
+        }
+      });
+
+      // 如果已經捲到網頁最底部，強制亮起最後一個（例如聯絡資訊）
+      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
+        if (sections.length > 0) {
+          currentId = sections[sections.length - 1].getAttribute('id');
+        }
+      }
+
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        link.classList.toggle('active', href === `#${currentId}`);
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveNav);
+    window.addEventListener('load', updateActiveNav);
+</script>
 
 </body>
 </html>
