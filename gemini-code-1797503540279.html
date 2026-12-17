@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第二屆生羽盃｜Biotech Badminton Championship</title>
+  <style>
+    :root {
+      /* 萃取自海報的專屬配色 */
+      --primary: #F17829;        /* BIOTOOLS 活力橘 */
+      --primary-light: #F9A03F;  /* 暖金橘 */
+      --primary-soft: #FFF7ED;   /* 淡橘背景 */
+      --navy: #1C324B;           /* 海報沉穩海軍藍 */
+      --navy-light: #2B4A6D;     /* 藍灰漸層 */
+      --bg: #F8F9FA;
+      --card-bg: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    /* 導覽列 */
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--primary-soft);
+      box-shadow: 0 2px 10px rgba(28, 50, 75, 0.05);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* 主視覺 Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #314862 42%, var(--primary) 100%);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 88px 20px 72px;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.25;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero .en-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      opacity: 0.9;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 640px;
+      margin: 0 auto 32px;
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      padding: 15px 36px;
+      border-radius: 999px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(241, 120, 41, 0.45);
+      border: 2px solid #FFFFFF;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background-color: transparent;
+      color: var(--primary);
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--primary);
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* 海報底部亮點橫幅 */
+    .highlight-bar {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      border-top: 3px solid var(--primary);
+    }
+
+    .highlight-bar strong {
+      color: var(--primary-light);
+      font-size: 1.15rem;
+    }
+
+    /* 通用區塊樣式 */
+    .section-wrapper {
+      padding: 64px 20px;
+    }
+
+    .section-wrapper.alt-bg {
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    section {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 4px;
+      background-color: var(--primary);
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 16px auto 40px;
+      font-size: 1rem;
+    }
+
+    /* 卡片網格 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 12px rgba(28, 50, 75, 0.05);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 1.22rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* 花絮預留卡片 */
+    .gallery-placeholder {
+      background: var(--primary-soft);
+      border: 2px dashed var(--primary-light);
+      border-radius: 16px;
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: var(--navy);
+      font-weight: 600;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .gallery-placeholder span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 400;
+    }
+
+    .center-action {
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    /* 報名資訊列表 */
+    .info-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 6px 20px rgba(28, 50, 75, 0.06);
+    }
+
+    .info-row {
+      display: flex;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      min-width: 110px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .info-value {
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    /* 待公布區塊 (Coming Soon) */
+    .tbd-box {
+      background: var(--primary-soft);
+      border: 2px dashed var(--primary-light);
+      border-radius: 16px;
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .tbd-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .tbd-box h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      color: var(--navy);
+    }
+
+    .tbd-box p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* 地點與交通 */
+    .location-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(28, 50, 75, 0.06);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+    }
+
+    .location-info {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .location-info h3 {
+      font-size: 1.4rem;
+      color: var(--navy);
+    }
+
+    .location-info p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      border: 0;
+      display: block;
+    }
+
+    /* 贊助方案區塊 */
+    .sponsor-cta {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 48px 32px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(28, 50, 75, 0.15);
+    }
+
+    .sponsor-cta h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .sponsor-cta p {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      opacity: 0.92;
+      font-size: 1.02rem;
+    }
+
+    /* 頁尾與聯絡資訊 */
+    footer {
+      background: var(--navy);
+      color: #E2E8F0;
+      text-align: center;
+      padding: 56px 20px;
+      border-top: 4px solid var(--primary);
+    }
+
+    footer h2 {
+      color: #FFFFFF;
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+    }
+
+    footer p {
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    footer a {
+      color: var(--primary-light);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .copyright {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.85rem;
+      color: #94A3B8;
+    }
+
+    /* 手機版微調 */
+    @media (max-width: 768px) {
+      .location-card {
+        grid-template-columns: 1fr;
+      }
+      .map-container iframe {
+        min-height: 260px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 64px 20px 56px;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .info-box {
+        padding: 24px 20px;
+      }
+      .info-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+      .nav-container {
+        justify-content: center;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 12px;
+      }
+      .highlight-bar {
+        font-size: 0.92rem;
+        line-height: 1.6;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">第二屆<span>生羽盃</span></a>
+      <nav class="nav-links">
+        <a href="#intro">活動介紹</a>
+        <a href="#highlights">第一屆花絮</a>
+        <a href="#registration">報名資訊</a>
+        <a href="#schedule">活動賽程</a>
+        <a href="#location">地點與交通</a>
+        <a href="#sponsors">協辦與贊助</a>
+        <a href="#sponsorship">贊助方案</a>
+        <a href="#contact">聯絡資訊</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主視覺 -->
+  <div class="hero">
+    <div class="badge">2027.04.10 (六) 09:00－17:00｜汐止奧森羽球學院</div>
+    <h1>第二屆生羽盃</h1>
+    <div class="en-title">Biotech Badminton Championship</div>
+    <p>生技公司聯合羽球友誼賽 — 揮拍凝聚生技能量，打造更有溫度的跨界交流場域！</p>
+    <a href="https://forms.gle/uGtiJ8NCvmbQqH6v8" target="_blank" rel="noopener noreferrer" class="btn-primary">立即前往線上報名</a>
+  </div>
+
+  <!-- 亮點橫幅 -->
+  <div class="highlight-bar">
+    十數家公司共同參與 ｜ 分組循環賽／爭霸冠亞季 ｜ 最高 <strong>12,000 元</strong> 等值獎品 ｜ 限 4/10 在職同仁
+  </div>
+
+  <!-- 1. 活動介紹 -->
+  <div class="section-wrapper" id="intro">
+    <section>
+      <h2 class="section-title">活動介紹</h2>
+      <p class="section-subtitle">延續首屆的運動熱情，除了正式賽事的競技交流，也透過場地與休憩空間的規劃，讓生技夥伴有更多互動機會。</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>卸下繁忙，純粹交流</h3>
+          <p>讓平時專注於研發、臨床與產業推動的生技夥伴，暫時抽離緊湊節奏，在每一次揮拍與跑動間拉近彼此距離。</p>
+        </div>
+        <div class="card">
+          <h3>場邊深度互動</h3>
+          <p>本屆保留更多自由切磋場地與充足的場邊休憩空間，在比賽空檔自在交談，讓靈感與合作契機自然萌芽。</p>
+        </div>
+        <div class="card">
+          <h3>共創生技生態圈</h3>
+          <p>透過賽事串聯，讓更多重視生技領域、認同健康生活理念的企業與品牌被看見，建立真實的產業連結。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 2. 第一屆活動花絮 -->
+  <div class="section-wrapper alt-bg" id="highlights">
+    <section>
+      <h2 class="section-title">第一屆活動花絮</h2>
+      <p class="section-subtitle">一起回顧首屆生羽盃的熱血揮拍瞬間與場邊歡笑！</p>
+      <div class="grid-3">
+        <div class="gallery-placeholder">
+          照片位置 1
+          <span>可將照片上傳至 GitHub 後替換成 &lt;img&gt; 標籤</span>
+        </div>
+        <div class="gallery-placeholder">
+          照片位置 2
+          <span>可放置開幕大合照或精彩對戰畫面</span>
+        </div>
+        <div class="gallery-placeholder">
+          照片位置 3
+          <span>可放置頒獎時刻與場邊交流花絮</span>
+        </div>
+      </div>
+      <div class="center-action">
+        <a href="#" class="btn-outline">查看更多第一屆精彩回顧（待補連結）</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. 報名資訊（含報名按鈕） -->
+  <div class="section-wrapper" id="registration">
+    <section>
+      <h2 class="section-title">報名資訊</h2>
+      <p class="section-subtitle">本屆賽事名額有限，誠摯邀請各單位羽球好手把握時間組隊參賽！</p>
+      <div class="info-box">
+        <div class="info-row">
+          <div class="info-label">活動名稱</div>
+          <div class="info-value">第二屆生技公司聯合羽球友誼賽（簡稱生羽盃）</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">活動日期</div>
+          <div class="info-value">2027 年 4 月 10 日（週六）09:00－17:00</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">參賽資格</div>
+          <div class="info-value">生技公司、藥廠、保健營養相關企業及國家研究單位（如國衛院、衛福部、中研院等）之正職員工，須於比賽當日仍具正職員工身分。</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">報名費用</div>
+          <div class="info-value"><strong>$900 / 人</strong>（含活動保險、午餐及參加禮）</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">報名期限</div>
+          <div class="info-value">即日起至 2027 年 1 月 5 日止</div>
+        </div>
+      </div>
+      <div class="center-action">
+        <a href="https://forms.gle/uGtiJ8NCvmbQqH6v8" target="_blank" rel="noopener noreferrer" class="btn-primary">立即前往線上報名</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- 4. 活動賽程 -->
+  <div class="section-wrapper alt-bg" id="schedule">
+    <section>
+      <h2 class="section-title">活動賽程</h2>
+      <p class="section-subtitle">正式賽制為分組循環賽制／爭霸冠亞季，詳細賽程與時間表將於報名截止後公布。</p>
+      <div class="tbd-box">
+        <span class="tbd-badge">Coming Soon</span>
+        <h3>賽程表待公布</h3>
+        <p>詳細報到時間、開幕式、分組賽程及頒獎典禮規劃將於報名截止後陸續更新於此頁面，敬請期待！</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 5. 地點與交通（場館位置） -->
+  <div class="section-wrapper" id="location">
+    <section>
+      <h2 class="section-title">地點與交通</h2>
+      <p class="section-subtitle">歡迎提前規劃交通路線，比賽當日準時集合報到。</p>
+      <div class="location-card">
+        <div class="location-info">
+          <h3>汐止奧森羽球學院</h3>
+          <p><strong>場館地址：</strong><br>新北市汐止區大同路一段 159-2 號</p>
+          <p><strong>交通提醒：</strong><br>可搭乘大眾運輸至鄰近站點轉乘或自行開車前往（實際停車資訊建議提前出發確認）。</p>
+          <div style="margin-top: 8px;">
+            <a href="https://www.google.com/maps/search/?api=1&query=汐止奧森羽球學院+新北市汐止區大同路一段159-2號" target="_blank" rel="noopener noreferrer" class="btn-outline">開啟 Google 地圖導航 →</a>
+          </div>
+        </div>
+        <div class="map-container">
+          <iframe
+            src="https://maps.google.com/maps?q=新北市汐止區大同路一段159-2號&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="汐止奧森羽球學院地圖">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 6. 協辦與贊助單位 -->
+  <div class="section-wrapper alt-bg" id="sponsors">
+    <section>
+      <h2 class="section-title">協辦與贊助單位</h2>
+      <p class="section-subtitle">感謝各界夥伴支持生技羽球交流盛會，名單持續更新中。</p>
+      <div class="tbd-box">
+        <span class="tbd-badge">Coming Soon</span>
+        <h3>協辦與贊助單位待公布</h3>
+        <p>企業贊助夥伴與協辦單位熱烈募集中，待確認後將於此區塊展示品牌 Logo 與單位資訊。</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 7. 贊助方案 -->
+  <div class="section-wrapper" id="sponsorship">
+    <section>
+      <h2 class="section-title">贊助方案</h2>
+      <p class="section-subtitle">邀請重視生技產業發展與健康生活理念的企業品牌共同響應，提升品牌能見度與產業連結。</p>
+      <div class="sponsor-cta">
+        <h3>企業贊助合作熱烈招募中</h3>
+        <p>我們規劃了多元的曝光與互動方案（包含賽事主視覺曝光、現場攤位／物資贊助、專屬獎項冠名等）。歡迎來信索取完整《第二屆生羽盃招商手冊》！</p>
+        <a href="mailto:shellyhsu@toolsbiotech.com?subject=索取第二屆生羽盃招商手冊" class="btn-primary">來信索取招商手冊</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- 8. 聯絡資訊 -->
+  <footer id="contact">
+    <h2>聯絡資訊</h2>
+    <p>主辦單位：BIOTOOLS 圖爾思羽球社籌備組</p>
+    <p>聯絡窗口：許小姐</p>
+    <p>聯絡信箱：<a href="mailto:shellyhsu@toolsbiotech.com">shellyhsu@toolsbiotech.com</a></p>
+    <p style="margin-top: 12px; opacity: 0.85;">若有任何報名、賽制或贊助合作問題，歡迎隨時與我們聯繫。</p>
+    <div class="copyright">
+      &copy; 2027 第二屆生羽盃籌備組. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
