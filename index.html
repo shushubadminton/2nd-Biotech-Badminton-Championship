@@ -58,16 +58,22 @@
       gap: 10px;
     }
 
-    .logo {
-      font-size: 1.25rem;
+.logo {
+      display: inline-flex;       /* 啟用彈性排版，讓裡面的文字方便對齊 */
+      align-items: flex-start;    /* 關鍵：讓裡面的文字「向上對齊」 */
+      gap: 4px;                   /* 第二屆 和 生羽盃 之間留一點小間距 */
+      font-size: 0.85rem;         /* 縮小「第二屆」的字體 */
       font-weight: 800;
       color: var(--navy);
       text-decoration: none;
       letter-spacing: 0.5px;
+      line-height: 1.1;           /* 把行高收緊，對齊會更精準 */
     }
 
     .logo span {
       color: var(--primary);
+      font-size: 1.4rem;          /* 把「生羽盃」維持大字（想更大可改 1.5rem） */
+      line-height: 1;
     }
 
     .nav-links {
