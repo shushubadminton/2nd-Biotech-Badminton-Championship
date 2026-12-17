@@ -89,19 +89,22 @@
     }
 
     /* 主視覺 Hero（改用 <img> 完整顯示，不裁切文字與羽球） */
-    .hero-wrapper {
-      background-color: var(--navy);
+.hero-wrapper {
+      /* 改成呼應主視覺的深藍到暖橘漸層，不顯得單調死板 */
+      background: linear-gradient(135deg, #1C324B 0%, #2B4A6D 45%, #8C4A27 100%);
       text-align: center;
       position: relative;
+      padding: 20px 20px 0;
     }
 
-.hero-img {
-      width: auto;
-      max-width: 100%;
-      max-height: 75vh;   /* 最多只佔螢幕高度的 65%，確保一頁看得完 */
+    .hero-img {
+      width: 100%;
+      max-width: 1080px;   /* 跟下面「活動介紹」等區塊一樣寬，視覺對齊最舒服！ */
       height: auto;
       display: block;
       margin: 0 auto;
+      border-radius: 16px; /* 加上圓角，看起來像一張精緻的活動主視覺海報 */
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
     }
 
     .hero-cta-bar {
