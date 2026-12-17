@@ -168,6 +168,35 @@
       margin: 0 auto;
     }
 
+    .organizer-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .organizer-divider {
+      width: 1px;
+      height: 36px;
+      background-color: var(--border);
+    }
+
+    .organizer-club-img {
+      height: 52px;          /* 羽球社 icon 高度，可依實際比例微調 */
+      width: auto;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .organizer-club-img {
+        height: 42px;
+      }
+      .organizer-logos {
+        gap: 16px;
+      }
+    }
+
     /* 主視覺 Hero */
     .hero-wrapper {
       background: linear-gradient(135deg, #1C324B 0%, #2B4A6D 45%, #8C4A27 100%);
@@ -1231,11 +1260,15 @@
 
       <div class="organizer-block">
         <div class="organizer-label">主辦單位</div>
-        <a href="https://www.toolsbiotech.com/" target="_blank" rel="noopener noreferrer" class="organizer-logo-link" title="前往圖爾思生物科技官網">
-          <img src="./biotools-logo.png" alt="BIOTOOLS 圖爾思生物科技" class="organizer-logo-img">
-        </a>
+        <div class="organizer-logos">
+          <a href="https://www.toolsbiotech.com/" target="_blank" rel="noopener noreferrer" class="organizer-logo-link" title="前往圖爾思生物科技官網">
+            <img src="./biotools-logo.png" alt="BIOTOOLS 圖爾思生物科技" class="organizer-logo-img">
+          </a>
+          <span class="organizer-divider"></span>
+          <img src="./shu.jpg" alt="羽球社" class="organizer-club-img">
+        </div>
       </div>
-
+      
       <div class="tbd-box">
         <span class="tbd-badge">Coming Soon</span>
         <h3>協辦與贊助單位待公布</h3>
