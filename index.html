@@ -1277,7 +1277,10 @@
       <button type="button" class="modal-close" onclick="closeSponsorModal()" aria-label="關閉">&times;</button>
       <h3>索取招商手冊</h3>
       <p class="modal-desc">請留下聯絡資訊，我們將盡快與您聯繫。</p>
-      <form id="sponsorForm">
+      <form id="sponsorForm" action="https://formsubmit.co/shushubadminton@toolsbiotech.com" method="POST">
+        <input type="hidden" name="_subject" id="spSubjectHidden" value="第二屆生羽盃贊助意願">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
         <div class="form-group">
           <label for="spCompany">公司名稱 *</label>
           <input type="text" id="spCompany" name="公司" placeholder="請輸入公司名稱" required>
@@ -1316,16 +1319,12 @@
       sponsorModal.classList.remove('show');
     }
 
-    sponsorForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
+sponsorForm.addEventListener('submit', () => {
       const company = document.getElementById('spCompany').value.trim();
-      const name = document.getElementById('spName').value.trim();
-      const title = document.getElementById('spTitle').value.trim();
-      const email = document.getElementById('spEmail').value.trim();
-
+      document.getElementById('spSubjectHidden').value = `第二屆生羽盃贊助意願-${company}`;
       spSubmitBtn.disabled = true;
       spSubmitBtn.textContent = '傳送中...';
-      spStatus.textContent = '';
+    });
 
       try {
         const res = await fetch('https://formsubmit.co/ajax/shushubadminton@toolsbiotech.com', {
