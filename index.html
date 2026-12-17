@@ -774,26 +774,126 @@
       }
     }
 
-    /* 贊助方案區塊 */
-    .sponsor-cta {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-      color: #FFFFFF;
+/* ===== 贊助表單彈出視窗 (Modal) ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(28, 50, 75, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 440px;
       border-radius: 16px;
-      padding: 48px 32px;
+      padding: 32px 28px;
+      position: relative;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+      text-align: left;
+      animation: modalFadeIn 0.2s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      color: var(--navy);
+    }
+
+    .modal-card h3 {
+      color: var(--navy);
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-card .modal-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .modal-submit {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .modal-submit:hover {
+      background: var(--primary-light);
+    }
+
+    .modal-submit:disabled {
+      background: #CBD5E1;
+      cursor: not-allowed;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      font-size: 0.92rem;
       text-align: center;
-      box-shadow: 0 8px 24px rgba(28, 50, 75, 0.15);
-    }
-
-    .sponsor-cta h3 {
-      font-size: 1.6rem;
-      margin-bottom: 12px;
-    }
-
-    .sponsor-cta p {
-      max-width: 600px;
-      margin: 0 auto 28px;
-      opacity: 0.92;
-      font-size: 1.02rem;
+      font-weight: 600;
     }
 
     /* 頁尾與聯絡資訊 */
@@ -1148,6 +1248,98 @@
     </div>
   </footer>
 
+<!-- 贊助索取彈出視窗 -->
+  <div class="modal-overlay" id="sponsorModal" onclick="if(event.target === this) closeSponsorModal()">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeSponsorModal()" aria-label="關閉">&times;</button>
+      <h3>索取招商手冊</h3>
+      <p class="modal-desc">請留下聯絡資訊，我們將盡快與您聯繫。</p>
+      <form id="sponsorForm">
+        <div class="form-group">
+          <label for="spCompany">公司名稱 *</label>
+          <input type="text" id="spCompany" name="公司" placeholder="請輸入公司名稱" required>
+        </div>
+        <div class="form-group">
+          <label for="spName">聯絡人姓名 *</label>
+          <input type="text" id="spName" name="姓名" placeholder="請輸入姓名" required>
+        </div>
+        <div class="form-group">
+          <label for="spTitle">職稱／稱謂 *</label>
+          <input type="text" id="spTitle" name="稱謂" placeholder="例如：經理 / 行銷企劃" required>
+        </div>
+        <div class="form-group">
+          <label for="spEmail">電子信箱 *</label>
+          <input type="email" id="spEmail" name="信箱" placeholder="name@company.com" required>
+        </div>
+        <button type="submit" class="modal-submit" id="spSubmitBtn">送出贊助意願</button>
+        <div class="form-status" id="spStatus"></div>
+      </form>
+    </div>
+  </div>
+
+// ===== 贊助表單彈出視窗與背景寄信 (FormSubmit) =====
+    const sponsorModal = document.getElementById('sponsorModal');
+    const sponsorForm = document.getElementById('sponsorForm');
+    const spStatus = document.getElementById('spStatus');
+    const spSubmitBtn = document.getElementById('spSubmitBtn');
+
+    function openSponsorModal() {
+      sponsorModal.classList.add('show');
+      spStatus.textContent = '';
+    }
+
+    function closeSponsorModal() {
+      sponsorModal.classList.remove('show');
+    }
+
+    sponsorForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const company = document.getElementById('spCompany').value.trim();
+      const name = document.getElementById('spName').value.trim();
+      const title = document.getElementById('spTitle').value.trim();
+      const email = document.getElementById('spEmail').value.trim();
+
+      spSubmitBtn.disabled = true;
+      spSubmitBtn.textContent = '傳送中...';
+      spStatus.textContent = '';
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/shushubadminton@toolsbiotech.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `第二屆生羽盃贊助意願-${company}`,
+            _template: 'table',
+            _captcha: 'false',
+            公司: company,
+            姓名: name,
+            稱謂: title,
+            信箱: email
+          })
+        });
+
+        if (res.ok) {
+          spStatus.style.color = '#16A34A';
+          spStatus.textContent = '已成功送出，我們將盡快與您聯繫！';
+          sponsorForm.reset();
+          setTimeout(() => {
+            closeSponsorModal();
+          }, 1800);
+        } else {
+          throw new Error('送出失敗');
+        }
+      } catch (err) {
+        spStatus.style.color = '#DC2626';
+        spStatus.textContent = '傳送失敗，請稍後再試或直接來信 shushubadminton@toolsbiotech.com';
+      } finally {
+        spSubmitBtn.disabled = false;
+        spSubmitBtn.textContent = '送出贊助意願';
+      }
+    });
+  
 <script>
     const track = document.getElementById('photoTrack');
     const dotsContainer = document.getElementById('carouselDots');
