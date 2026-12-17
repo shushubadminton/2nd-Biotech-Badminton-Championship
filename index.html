@@ -1303,7 +1303,7 @@
     </div>
   </div>
 
-  <script>
+<script>
     // ===== 贊助表單彈出視窗與背景寄信 (FormSubmit) =====
     const sponsorModal = document.getElementById('sponsorModal');
     const sponsorForm = document.getElementById('sponsorForm');
@@ -1319,12 +1319,13 @@
       sponsorModal.classList.remove('show');
     }
 
-sponsorForm.addEventListener('submit', () => {
+    sponsorForm.addEventListener('submit', () => {
       const company = document.getElementById('spCompany').value.trim();
       document.getElementById('spSubjectHidden').value = `第二屆生羽盃贊助意願-${company}`;
       spSubmitBtn.disabled = true;
       spSubmitBtn.textContent = '傳送中...';
     });
+  </script>
 
       try {
         const res = await fetch('https://formsubmit.co/ajax/shushubadminton@toolsbiotech.com', {
