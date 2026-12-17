@@ -828,5 +828,24 @@
     </div>
   </footer>
 
+  <div class="copyright">
+      &copy; 2027 第二屆生羽盃籌備組. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    function scrollCarousel(direction) {
+      const track = document.getElementById('photoTrack');
+      const slideWidth = track.clientWidth;
+      track.scrollBy({
+        left: direction * slideWidth,
+        behavior: 'smooth'
+      });
+    }
+  </script>
+
+</body>
+</html>
+
 </body>
 </html>
