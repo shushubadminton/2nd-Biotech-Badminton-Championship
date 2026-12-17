@@ -83,23 +83,93 @@
       scroll-padding-top: 80px;
     }
 
-    /* 導覽列選單容器：拉開每個項目的距離 */
+/* 導覽列左側品牌區：BIOTOOLS 小 Logo + 細直線 + 第二屆生羽盃 */
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-logo-img {
+      height: 22px;          /* 頂部小 Logo 高度 */
+      width: auto;
+      display: block;
+      transition: opacity 0.2s;
+    }
+
+    .brand-logo-link:hover .brand-logo-img {
+      opacity: 0.8;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 20px;
+      background-color: var(--border);
+    }
+
+    /* 導覽列選單容器：稍微收緊間距，讓出 Logo 空間不換行 */
     nav {
       display: flex;
       align-items: center;
-      gap: 10px; /* 項目之間的距離（想更寬可以改成 14px 或 16px） */
+      gap: 4px;              /* 從 10px 縮成 4px */
     }
 
     /* 單一選單連結樣式 */
     nav a {
       text-decoration: none;
       color: var(--navy);
-      font-size: 0.95rem;
+      font-size: 0.92rem;    /* 微調成 0.92rem 更俐落 */
       font-weight: 600;
-      padding: 8px 14px;        /* 增加內距，讓底色塊像截圖一樣圓潤寬敞 */
-      border-radius: 10px;      /* 圓角膠囊感 */
+      padding: 8px 10px;     /* 左右內距從 14px 縮成 10px */
+      border-radius: 10px;
       transition: all 0.25s ease;
-      white-space: nowrap;      /* 防止文字在縮小視窗時斷成兩行 */
+      white-space: nowrap;
+    }
+
+    /* 主辦單位大 Logo 展示區（協辦與贊助區塊內） */
+    .organizer-block {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .organizer-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .organizer-logo-link {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .organizer-logo-link:hover {
+      transform: scale(1.04); /* 滑鼠移上去微微放大，提示可點擊 */
+    }
+
+    .organizer-logo-img {
+      height: 44px;          /* 區塊內主 Logo 高度 */
+      width: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* 手機版 Logo 微縮 */
+    @media (max-width: 640px) {
+      .brand-logo-img {
+        height: 18px;
+      }
+      .organizer-logo-img {
+        height: 36px;
+      }
     }
 
     /* 滑鼠移上去的淡淡底色 */
@@ -802,10 +872,16 @@
 </head>
 <body>
 
-  <!-- 導覽列 -->
+<!-- 導覽列 -->
   <header>
     <div class="nav-container">
-      <a href="#" class="logo">第二屆<span>生羽盃</span></a>
+      <div class="brand-group">
+        <a href="https://www.toolsbiotech.com/" target="_blank" rel="noopener noreferrer" class="brand-logo-link" title="前往圖爾思生物科技官網">
+          <img src="./biotools-logo.png" alt="BIOTOOLS 圖爾思生物科技" class="brand-logo-img">
+        </a>
+        <span class="brand-divider"></span>
+        <a href="#" class="logo">第二屆<span>生羽盃</span></a>
+      </div>
       <nav class="nav-links">
         <a href="#intro">活動介紹</a>
         <a href="#highlights">第一屆花絮</a>
@@ -1025,11 +1101,20 @@
     </section>
   </div>
       
-  <!-- 6. 協辦與贊助單位 -->
+<!-- 6. 協辦與贊助單位 -->
   <div class="section-wrapper alt-bg" id="sponsors">
     <section>
       <h2 class="section-title">協辦與贊助單位</h2>
       <p class="section-subtitle">感謝各界夥伴支持生技羽球交流盛會，名單持續更新中。</p>
+
+      <!-- 主辦單位 Logo（點擊開啟官網） -->
+      <div class="organizer-block">
+        <div class="organizer-label">主辦單位</div>
+        <a href="https://www.toolsbiotech.com/" target="_blank" rel="noopener noreferrer" class="organizer-logo-link" title="前往圖爾思生物科技官網">
+          <img src="./biotools-logo.png" alt="BIOTOOLS 圖爾思生物科技" class="organizer-logo-img">
+        </a>
+      </div>
+
       <div class="tbd-box">
         <span class="tbd-badge">Coming Soon</span>
         <h3>協辦與贊助單位待公布</h3>
