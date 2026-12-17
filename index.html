@@ -236,27 +236,118 @@
       font-size: 0.96rem;
     }
 
-    /* 花絮預留卡片 */
-    .gallery-placeholder {
-      background: var(--primary-soft);
-      border: 2px dashed var(--primary-light);
-      border-radius: 16px;
-      height: 200px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      color: var(--navy);
-      font-weight: 600;
-      text-align: center;
-      padding: 20px;
+/* 第一屆花絮：左影片 + 右滑動照片輪播 */
+    .highlights-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr; /* 左影片、右相簿稍微寬一點 */
+      gap: 24px;
+      align-items: stretch;
     }
 
-    .gallery-placeholder span {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-      font-weight: 400;
+    .video-box {
+      background: #000000;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(28, 50, 75, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+    }
+
+    .video-box video,
+    .video-box iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      object-fit: cover;
+      border: none;
+      display: block;
+    }
+
+    /* 照片滑動輪播區 */
+    .carousel-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(28, 50, 75, 0.08);
+      background: var(--primary-soft);
+      min-height: 300px;
+    }
+
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory; /* 滑動時自動吸附對齊 */
+      scroll-behavior: smooth;
+      height: 100%;
+      scrollbar-width: none; /* 隱藏 Firefox 捲軸 */
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none; /* 隱藏 Chrome/Safari 捲軸 */
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%; /* 每次顯示一張 */
+      scroll-snap-align: center;
+      height: 100%;
+      min-height: 300px;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      max-height: 420px;
+      object-fit: cover; /* 自動填滿不變形 */
+      display: block;
+    }
+
+    /* 左右切換按鈕 */
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(28, 50, 75, 0.65);
+      color: #FFFFFF;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      z-index: 10;
+    }
+
+    .carousel-btn:hover {
+      background: var(--primary);
+    }
+
+    .carousel-btn.prev {
+      left: 12px;
+    }
+
+    .carousel-btn.next {
+      right: 12px;
+    }
+
+    /* 手機版自動改為上下排列 */
+    @media (max-width: 768px) {
+      .highlights-layout {
+        grid-template-columns: 1fr;
+      }
+      .video-box,
+      .carousel-wrapper,
+      .carousel-slide,
+      .carousel-slide img {
+        min-height: 240px;
+      }
     }
 
     .center-action {
@@ -521,20 +612,47 @@
     <section>
       <h2 class="section-title">第一屆活動花絮</h2>
       <p class="section-subtitle">一起回顧首屆生羽盃的熱血揮拍瞬間與場邊歡笑！</p>
-      <div class="grid-3">
-        <div class="gallery-placeholder">
-          照片位置 1
-          <span>可將照片上傳至 GitHub 後替換成 &lt;img&gt; 標籤</span>
+      
+      <div class="highlights-layout">
+        <!-- 左邊：活動影片 -->
+        <div class="video-box">
+          <!-- 如果你是上傳 mp4 檔案到 GitHub，用下面這段 -->
+          <video controls playsinline preload="metadata">
+            <source src="./highlight-video.mp4" type="video/mp4">
+            您的瀏覽器不支援影片播放。
+          </video>
+
+          <!-- 如果是貼 YouTube 影片，把上面 <video> 刪掉，改用下面這行（把網址 ID 換掉即可） -->
+          <!-- <iframe src="https://www.youtube.com/embed/你的影片ID" allowfullscreen></iframe> -->
         </div>
-        <div class="gallery-placeholder">
-          照片位置 2
-          <span>可放置開幕大合照或精彩對戰畫面</span>
-        </div>
-        <div class="gallery-placeholder">
-          照片位置 3
-          <span>可放置頒獎時刻與場邊交流花絮</span>
+
+        <!-- 右邊：可左右滑動的照片輪播（已對好 6 張照片大小寫） -->
+        <div class="carousel-wrapper">
+          <button class="carousel-btn prev" onclick="scrollCarousel(-1)" aria-label="上一張">&#10094;</button>
+          <div class="carousel-track" id="photoTrack">
+            <div class="carousel-slide">
+              <img src="./photo1.JPG" alt="第一屆生羽盃花絮照片 1">
+            </div>
+            <div class="carousel-slide">
+              <img src="./photo2.jpg" alt="第一屆生羽盃花絮照片 2">
+            </div>
+            <div class="carousel-slide">
+              <img src="./photo3.jpg" alt="第一屆生羽盃花絮照片 3">
+            </div>
+            <div class="carousel-slide">
+              <img src="./photo4.jpg" alt="第一屆生羽盃花絮照片 4">
+            </div>
+            <div class="carousel-slide">
+              <img src="./photo5.JPG" alt="第一屆生羽盃花絮照片 5">
+            </div>
+            <div class="carousel-slide">
+              <img src="./photo6.JPG" alt="第一屆生羽盃花絮照片 6">
+            </div>
+          </div>
+          <button class="carousel-btn next" onclick="scrollCarousel(1)" aria-label="下一張">&#10095;</button>
         </div>
       </div>
+
       <div class="center-action">
         <a href="#" class="btn-outline">查看更多第一屆精彩回顧（待補連結）</a>
       </div>
