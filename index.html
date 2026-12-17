@@ -365,37 +365,57 @@
       display: block;
     }
 
-    /* 左右切換按鈕 */
-    .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(28, 50, 75, 0.65);
-      color: #FFFFFF;
-      border: none;
-      width: 40px;
-      height: 40px;
+/* 下方 < . . . . . . > 控制列 */
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .carousel-arrow {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--navy);
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      font-size: 1.2rem;
+      font-size: 1rem;
       font-weight: bold;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s;
-      z-index: 10;
+      transition: all 0.2s;
     }
 
-    .carousel-btn:hover {
+    .carousel-arrow:hover {
       background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
     }
 
-    .carousel-btn.prev {
-      left: 12px;
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .carousel-btn.next {
-      right: 12px;
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: #CBD5E1;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .carousel-dot.active {
+      background: var(--primary);
+      transform: scale(1.25);
     }
 
     /* 手機版自動改為上下排列 */
@@ -684,35 +704,38 @@
           </a>
         </div>
 
-        <!-- 右邊：可左右滑動的照片輪播（已對好 6 張照片大小寫） -->
-        <div class="carousel-wrapper">
-          <button class="carousel-btn prev" onclick="scrollCarousel(-1)" aria-label="上一張">&#10094;</button>
-          <div class="carousel-track" id="photoTrack">
-            <div class="carousel-slide">
-              <img src="./photo1.JPG" alt="第一屆生羽盃花絮照片 1">
-            </div>
-            <div class="carousel-slide">
-              <img src="./photo2.jpg" alt="第一屆生羽盃花絮照片 2">
-            </div>
-            <div class="carousel-slide">
-              <img src="./photo3.jpg" alt="第一屆生羽盃花絮照片 3">
-            </div>
-            <div class="carousel-slide">
-              <img src="./photo4.jpg" alt="第一屆生羽盃花絮照片 4">
-            </div>
-            <div class="carousel-slide">
-              <img src="./photo5.JPG" alt="第一屆生羽盃花絮照片 5">
-            </div>
-            <div class="carousel-slide">
-              <img src="./photo6.JPG" alt="第一屆生羽盃花絮照片 6">
+<!-- 右邊：可左右滑動的照片輪播 + 下方 < . . . . . . > 控制列 -->
+        <div>
+          <div class="carousel-wrapper">
+            <div class="carousel-track" id="photoTrack">
+              <div class="carousel-slide">
+                <img src="./photo1.JPG" alt="第一屆生羽盃花絮照片 1">
+              </div>
+              <div class="carousel-slide">
+                <img src="./photo2.jpg" alt="第一屆生羽盃花絮照片 2">
+              </div>
+              <div class="carousel-slide">
+                <img src="./photo3.jpg" alt="第一屆生羽盃花絮照片 3">
+              </div>
+              <div class="carousel-slide">
+                <img src="./photo4.jpg" alt="第一屆生羽盃花絮照片 4">
+              </div>
+              <div class="carousel-slide">
+                <img src="./photo5.JPG" alt="第一屆生羽盃花絮照片 5">
+              </div>
+              <div class="carousel-slide">
+                <img src="./photo6.JPG" alt="第一屆生羽盃花絮照片 6">
+              </div>
             </div>
           </div>
-          <button class="carousel-btn next" onclick="scrollCarousel(1)" aria-label="下一張">&#10095;</button>
-        </div>
-      </div>
 
-      <div class="center-action">
-        <a href="#" class="btn-outline">查看更多第一屆精彩回顧（待補連結）</a>
+          <!-- 下方 < . . . . . . > 控制列 -->
+          <div class="carousel-controls">
+            <button class="carousel-arrow" onclick="scrollCarousel(-1)" aria-label="上一張">&#10094;</button>
+            <div class="carousel-dots" id="carouselDots"></div>
+            <button class="carousel-arrow" onclick="scrollCarousel(1)" aria-label="下一張">&#10095;</button>
+          </div>
+        </div>
       </div>
     </section>
   </div>
@@ -833,15 +856,46 @@
     </div>
   </footer>
 
-  <script>
-    function scrollCarousel(direction) {
-      const track = document.getElementById('photoTrack');
+<script>
+    const track = document.getElementById('photoTrack');
+    const dotsContainer = document.getElementById('carouselDots');
+    const slides = track.querySelectorAll('.carousel-slide');
+
+    // 自動產生 6 個小圓點
+    slides.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot' + (index === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `切換到第 ${index + 1} 張照片`);
+      dot.addEventListener('click', () => goToSlide(index));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll('.carousel-dot');
+
+    function goToSlide(index) {
       const slideWidth = track.clientWidth;
-      track.scrollBy({
-        left: direction * slideWidth,
+      track.scrollTo({
+        left: index * slideWidth,
         behavior: 'smooth'
       });
     }
+
+    function scrollCarousel(direction) {
+      const slideWidth = track.clientWidth;
+      const currentIndex = Math.round(track.scrollLeft / slideWidth);
+      const nextIndex = (currentIndex + direction + slides.length) % slides.length;
+      goToSlide(nextIndex);
+    }
+
+    // 滑動時自動更新橘色圓點位置
+    track.addEventListener('scroll', () => {
+      const slideWidth = track.clientWidth;
+      if (slideWidth === 0) return;
+      const activeIndex = Math.round(track.scrollLeft / slideWidth);
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === activeIndex);
+      });
+    });
   </script>
 
 </body>
