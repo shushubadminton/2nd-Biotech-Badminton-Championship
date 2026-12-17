@@ -1273,7 +1273,31 @@
   
 <!-- 贊助索取彈出視窗 -->
   <div class="modal-overlay" id="sponsorModal" onclick="if(event.target === this) closeSponsorModal()">
-    ...（這裡的內容都不用動）...
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeSponsorModal()" aria-label="關閉">&times;</button>
+      <h3>索取招商手冊</h3>
+      <p class="modal-desc">請留下聯絡資訊，我們將盡快與您聯繫。</p>
+      <form id="sponsorForm">
+        <div class="form-group">
+          <label for="spCompany">公司名稱 *</label>
+          <input type="text" id="spCompany" name="公司" placeholder="請輸入公司名稱" required>
+        </div>
+        <div class="form-group">
+          <label for="spName">聯絡人姓名 *</label>
+          <input type="text" id="spName" name="姓名" placeholder="請輸入姓名" required>
+        </div>
+        <div class="form-group">
+          <label for="spTitle">職稱／稱謂 *</label>
+          <input type="text" id="spTitle" name="稱謂" placeholder="例如：經理 / 行銷企劃" required>
+        </div>
+        <div class="form-group">
+          <label for="spEmail">電子信箱 *</label>
+          <input type="email" id="spEmail" name="信箱" placeholder="name@company.com" required>
+        </div>
+        <button type="submit" class="modal-submit" id="spSubmitBtn">送出贊助意願</button>
+        <div class="form-status" id="spStatus"></div>
+      </form>
+    </div>
   </div>
 
   <script>
