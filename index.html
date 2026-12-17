@@ -76,7 +76,6 @@
       line-height: 1;
       transform: translateY(-1px); /* 單獨把「生羽盃」往上拉 1px，若覺得還不夠就改 -3px 或 -4px */
     }
-    }
 
 /* 點擊選單平滑捲動，並預留上方導覽列高度以免遮住標題 */
     html {
@@ -959,8 +958,8 @@
     });
 // ===== 導覽列捲動連動 (Scrollspy) =====
     const navLinks = document.querySelectorAll('header nav a');
-    const sections = document.querySelectorAll('section[id], footer[id]');
-
+    const sections = document.querySelectorAll('.section-wrapper[id], footer[id]');
+  
     function updateActiveNav() {
       // 計算目前捲動位置（加上 120px 提前量，讓標題快到上方時就變色）
       const scrollPos = window.scrollY + 120;
