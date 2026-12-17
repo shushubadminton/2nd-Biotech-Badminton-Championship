@@ -774,6 +774,28 @@
       }
     }
 
+/* 贊助方案區塊 */
+    .sponsor-cta {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 48px 32px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(28, 50, 75, 0.15);
+    }
+
+    .sponsor-cta h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .sponsor-cta p {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      opacity: 0.92;
+      font-size: 1.02rem;
+    }
+    
 /* ===== 贊助表單彈出視窗 (Modal) ===== */
     .modal-overlay {
       display: none;
@@ -1248,36 +1270,14 @@
     </div>
   </footer>
 
+  
 <!-- 贊助索取彈出視窗 -->
   <div class="modal-overlay" id="sponsorModal" onclick="if(event.target === this) closeSponsorModal()">
-    <div class="modal-card">
-      <button type="button" class="modal-close" onclick="closeSponsorModal()" aria-label="關閉">&times;</button>
-      <h3>索取招商手冊</h3>
-      <p class="modal-desc">請留下聯絡資訊，我們將盡快與您聯繫。</p>
-      <form id="sponsorForm">
-        <div class="form-group">
-          <label for="spCompany">公司名稱 *</label>
-          <input type="text" id="spCompany" name="公司" placeholder="請輸入公司名稱" required>
-        </div>
-        <div class="form-group">
-          <label for="spName">聯絡人姓名 *</label>
-          <input type="text" id="spName" name="姓名" placeholder="請輸入姓名" required>
-        </div>
-        <div class="form-group">
-          <label for="spTitle">職稱／稱謂 *</label>
-          <input type="text" id="spTitle" name="稱謂" placeholder="例如：經理 / 行銷企劃" required>
-        </div>
-        <div class="form-group">
-          <label for="spEmail">電子信箱 *</label>
-          <input type="email" id="spEmail" name="信箱" placeholder="name@company.com" required>
-        </div>
-        <button type="submit" class="modal-submit" id="spSubmitBtn">送出贊助意願</button>
-        <div class="form-status" id="spStatus"></div>
-      </form>
-    </div>
+    ...（這裡的內容都不用動）...
   </div>
 
-// ===== 贊助表單彈出視窗與背景寄信 (FormSubmit) =====
+  <script>
+    // ===== 贊助表單彈出視窗與背景寄信 (FormSubmit) =====
     const sponsorModal = document.getElementById('sponsorModal');
     const sponsorForm = document.getElementById('sponsorForm');
     const spStatus = document.getElementById('spStatus');
@@ -1339,6 +1339,7 @@
         spSubmitBtn.textContent = '送出贊助意願';
       }
     });
+  </script>
   
 <script>
     const track = document.getElementById('photoTrack');
@@ -1409,7 +1410,7 @@
         link.classList.toggle('active', href === `#${currentId}`);
       });
     }
-
+  
     window.addEventListener('scroll', updateActiveNav);
     window.addEventListener('load', updateActiveNav);
 </script>
