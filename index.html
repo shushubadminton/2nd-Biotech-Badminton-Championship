@@ -918,42 +918,85 @@
       font-weight: 600;
     }
 
-    /* 頁尾與聯絡資訊 */
+/* 頁尾與聯絡資訊（三欄式排版） */
     footer {
       background: var(--navy);
       color: #E2E8F0;
-      text-align: center;
-      padding: 56px 20px;
+      padding: 56px 20px 32px;
       border-top: 4px solid var(--primary);
     }
 
-    footer h2 {
+    .footer-container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1.2fr; /* 左欄較寬，中右兩欄適中 */
+      gap: 40px;
+      text-align: left;
+    }
+
+    .footer-col h3 {
       color: #FFFFFF;
-      font-size: 1.6rem;
+      font-size: 1.1rem;
+      font-weight: 700;
       margin-bottom: 16px;
     }
 
-    footer p {
-      margin-bottom: 8px;
-      font-size: 1rem;
+    .footer-col p {
+      font-size: 0.94rem;
+      line-height: 1.8;
+      color: #CBD5E1;
+      margin-bottom: 6px;
     }
 
-    footer a {
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 0.94rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-light);
+    }
+
+    .footer-col a.email-link {
       color: var(--primary-light);
       text-decoration: none;
       font-weight: 600;
     }
 
-    footer a:hover {
+    .footer-col a.email-link:hover {
       text-decoration: underline;
     }
 
     .copyright {
-      margin-top: 32px;
+      margin-top: 40px;
       padding-top: 20px;
       border-top: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: center;
       font-size: 0.85rem;
       color: #94A3B8;
+    }
+
+    /* 手機版自動改為單欄堆疊 */
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
     }
 
     /* 手機版微調 */
@@ -1259,14 +1302,38 @@
   </div>
 
   <!-- 8. 聯絡資訊 -->
+<!-- 8. 聯絡資訊 -->
   <footer id="contact">
-    <h2>聯絡資訊</h2>
-    <p>主辦單位：BIOTOOLS 圖爾思羽球社籌備組</p>
-    <p>聯絡窗口：許小姐</p>
-    <p>聯絡信箱：<a href="mailto:shellyhsu@toolsbiotech.com">shellyhsu@toolsbiotech.com</a></p>
-    <p style="margin-top: 12px; opacity: 0.85;">若有任何報名、賽制或贊助合作問題，歡迎隨時與我們聯繫。</p>
-    <div class="copyright">
-      &copy; 2027 第二屆生羽盃籌備組. All rights reserved.
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- 左欄：活動標題與簡介 -->
+        <div class="footer-col">
+          <h3>第二屆生羽盃 Biotech Badminton Championship</h3>
+          <p>BIOTOOLS 圖爾思生物科技主辦，2027.04.10 於汐止奧森羽球學院舉行，誠摯邀請生技夥伴共同參與。</p>
+        </div>
+
+        <!-- 中欄：快速連結 -->
+        <div class="footer-col">
+          <h3>快速連結</h3>
+          <ul class="footer-links">
+            <li><a href="#intro">活動介紹</a></li>
+            <li><a href="#registration">報名資訊</a></li>
+            <li><a href="#schedule">賽制賽程</a></li>
+            <li><a href="#sponsorship">贊助方案</a></li>
+          </ul>
+        </div>
+
+        <!-- 右欄：活動地點與聯絡窗口 -->
+        <div class="footer-col">
+          <h3>活動地點與聯絡</h3>
+          <p>新北市汐止區大同路一段 159-2 號<br>汐止奧森羽球學院</p>
+          <p style="margin-top: 12px;">聯絡窗口：許小姐<br>信箱：<a href="mailto:shushubadminton@toolsbiotech.com" class="email-link">shushubadminton@toolsbiotech.com</a></p>
+        </div>
+      </div>
+
+      <div class="copyright">
+        &copy; 2027 第二屆生羽盃籌備組. All rights reserved.
+      </div>
     </div>
   </footer>
 
