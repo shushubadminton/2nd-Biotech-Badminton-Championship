@@ -1393,44 +1393,6 @@
       spSubmitBtn.textContent = '傳送中...';
     });
   </script>
-
-      try {
-        const res = await fetch('https://formsubmit.co/ajax/shushubadminton@toolsbiotech.com', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            _subject: `第二屆生羽盃贊助意願-${company}`,
-            _template: 'table',
-            _captcha: 'false',
-            公司: company,
-            姓名: name,
-            稱謂: title,
-            信箱: email
-          })
-        });
-
-        if (res.ok) {
-          spStatus.style.color = '#16A34A';
-          spStatus.textContent = '已成功送出，我們將盡快與您聯繫！';
-          sponsorForm.reset();
-          setTimeout(() => {
-            closeSponsorModal();
-          }, 1800);
-        } else {
-          throw new Error('送出失敗');
-        }
-      } catch (err) {
-        spStatus.style.color = '#DC2626';
-        spStatus.textContent = '傳送失敗，請稍後再試或直接來信 shushubadminton@toolsbiotech.com';
-      } finally {
-        spSubmitBtn.disabled = false;
-        spSubmitBtn.textContent = '送出贊助意願';
-      }
-    });
-  </script>
   
 <script>
     const track = document.getElementById('photoTrack');
